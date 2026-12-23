@@ -1,1 +1,536 @@
-placeholder
+<!doctype html>
+<html lang="en" data-ground="white">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Varshith Karkera — five plates</title>
+<meta name="description" content="A specimen book of five projects, printed on one ink. Websites and small software made in Bangalore.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --lift:#FCFAF4;
+    --lift2:#FCFAF4;
+    --ink:#1C1B18;
+    --acc:#C2402A;
+    --rule:rgba(28,27,23,.22);
+    --serif:"Instrument Serif",Georgia,serif;
+    --sans:"Inter",system-ui,sans-serif;
+    --mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace;
+    --pad:64px;
+    --gutter:344px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+  :root{--ground:var(--paper)}
+  body{
+    margin:0;background:var(--ground);color:var(--ink);
+    font-family:var(--sans);font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    transition:background-color .18s linear;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--acc);color:var(--paper)}
+
+  /* ---------------------------------------------------------- sticky bar */
+  .bar{
+    position:fixed;inset:0 0 auto 0;z-index:60;height:52px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 var(--pad);
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    -webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px);
+    border-bottom:1px solid var(--rule);
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .bar .mark{opacity:.85}
+  .bar nav{display:flex;gap:22px;opacity:.5}
+  .bar nav a:hover{opacity:1;color:var(--acc)}
+  .bar .pct{color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:.14em}
+
+  /* ------------------------------------------------------------ the sheet */
+  #sheet{
+    position:fixed;left:0;top:0;z-index:40;
+    width:372px;aspect-ratio:1100/839;
+    perspective:1400px;pointer-events:none;
+    will-change:transform,width;
+    transform-origin:50% 50%;
+  }
+  #sheet .turn{
+    position:absolute;inset:0;background:var(--paper);border:1px solid var(--rule);
+    transform-style:preserve-3d;
+    will-change:transform;
+  }
+  #sheet img{
+    position:absolute;inset:0;width:100%;height:100%;
+    display:block;mix-blend-mode:multiply;
+    will-change:opacity;
+  }
+  #sheet .shadow{
+    position:absolute;left:50%;top:100%;
+    width:58%;height:7%;
+    transform:translate(-50%,4%);
+    border-radius:50%;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(28,27,23,.34) 0%, rgba(28,27,23,.14) 55%, rgba(28,27,23,0) 100%);
+    will-change:transform,opacity;
+  }
+
+  /* ---------------------------------------------------------------- page */
+  main{position:relative;z-index:10;background:var(--ground)}
+  section{position:relative}
+  .wrap{width:calc(100vw - var(--pad)*2 - var(--gutter));max-width:1000px}
+  .rule{height:1px;background:var(--rule);width:100%}
+  .mono{font-family:var(--mono);text-transform:uppercase}
+
+  /* cover */
+  #cover{min-height:100svh;padding:84px var(--pad) 0;display:flex;flex-direction:column}
+  .mast{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(54px,9.6vw,138px);line-height:.9;letter-spacing:-.02em;
+    text-align:center;margin:0;
+  }
+  .cover-rule{width:min(520px,72vw);height:1px;background:var(--rule);margin:22px auto 16px}
+  .strip{
+    font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+    text-align:center;opacity:.62;margin:0 auto;line-height:1.9;
+    max-width:920px;text-wrap:balance;
+  }
+  .strip span{white-space:nowrap}
+  .strip span:not(:last-child)::after{content:"·";margin:0 12px;opacity:.7}
+  #slot-cover{width:348px;max-width:74vw;aspect-ratio:1100/839;margin:26px auto 0}
+  .fcap{
+    width:348px;max-width:74vw;margin:14px auto 0;
+    font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;
+    opacity:.55;line-height:1.75;
+  }
+  .index{
+    list-style:none;padding:0;margin:32px auto 0;
+    width:348px;max-width:74vw;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
+    opacity:.75;
+  }
+  .index li{display:flex;gap:12px;padding:3px 0}
+  .index b{font-weight:400;opacity:.55;width:18px;flex:none}
+  .cover-foot{
+    margin-top:auto;padding:22px 0 34px;
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;
+  }
+  .cover-foot .acc{color:var(--acc);opacity:1}
+  .cover-rule-foot{height:1px;background:var(--rule);margin-top:auto}
+
+  /* plates */
+  .plate{padding:120px var(--pad) 40px}
+  .plate + .plate{padding-top:40px}
+  .phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+  .plabel{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+  .plabel i{width:6px;height:6px;background:var(--acc);display:block}
+  .pstatus{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+  .pstatus i{width:5px;height:5px;border-radius:50%;background:var(--acc);display:block}
+  .ptitle{
+    font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.9vw,56px);
+    line-height:1;letter-spacing:-.02em;margin:0 0 22px;
+  }
+  .pcopy{
+    font-size:16px;line-height:1.55;margin:0 0 34px;max-width:660px;opacity:.82;font-weight:400;
+  }
+  figure.plateimg{margin:0;position:relative}
+  figure.plateimg img{display:block;width:100%;height:auto}
+  figure.plateimg .screen{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(circle at 50% 50%, var(--ink) .85px, transparent 1.35px);
+    background-size:4px 4px;
+    mix-blend-mode:multiply;
+    opacity:calc(var(--h,0)*.62);
+  }
+  figure.plateimg img{filter:contrast(calc(1 + var(--h,0)*.32)) grayscale(calc(var(--h,0)*.9));transition:filter .1s linear}
+  figure.plateimg .frame{position:absolute;inset:0;border:1px solid var(--rule);pointer-events:none}
+  .spec{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  .spec dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.45;margin:0 0 7px}
+  .spec dd{font-family:var(--mono);font-size:10px;letter-spacing:.04em;margin:0;opacity:.9;line-height:1.5}
+  .spec dd a{border-bottom:1px solid var(--rule)}
+  .spec dd a:hover{color:var(--acc);border-color:var(--acc)}
+
+  /* back cover */
+  #contact{padding:140px var(--pad) 90px}
+  #contact .label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin:0 0 30px}
+  #contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,64px);line-height:1;letter-spacing:-.02em;margin:0}
+  #contact .mail{display:inline-block;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,30px);color:var(--acc);margin:18px 0 0}
+  .rows{margin:36px 0 0;padding:0;list-style:none;max-width:640px}
+  .rows li{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule)}
+  .rows .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.5;padding-top:2px}
+  .rows .v{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;opacity:.9;overflow-wrap:anywhere}
+  .rows .v a:hover{color:var(--acc)}
+  .toolsblock{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);max-width:640px}
+  .toolsblock .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.45}
+  .toolsblock .v{font-family:var(--mono);font-size:10px;letter-spacing:.04em;opacity:.85;margin-top:11px;display:flex;flex-wrap:wrap;gap:4px 0}
+  .toolsblock .v span{white-space:nowrap}
+  .toolsblock .v span:not(:last-child)::after{content:"·";margin:0 10px;opacity:.45}
+  .toolsplate{margin-top:64px;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:26px;align-items:start}
+  .toolsplate img{width:100%;height:auto;display:block}
+  .toolsplate .cap{font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;line-height:1.9;padding-top:4px}
+  .colophon{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.45;line-height:2;max-width:900px}
+
+  /* ------------------------------------------------------------ phone */
+  @media (max-width:1099px){
+    :root{--pad:24px;--gutter:0px}
+    .wrap{width:auto}
+    .bar{padding:0 20px;font-size:9px}
+    .bar nav{display:none}
+  }
+  @media (max-width:760px){
+    :root{--pad:20px}
+    #cover{padding-top:76px}
+    .mast{font-size:58px}
+    #slot-cover,.fcap,.index{width:min(286px,72vw)}
+    .strip{font-size:7.5px;letter-spacing:.1em;max-width:290px;line-height:2.1}
+    .strip .opt{display:none}
+    .strip span:not(:last-child)::after{margin:0 7px}
+    .strip span.opt::after{content:none}
+    .strip span:nth-child(2)::after{content:none}
+    .fcap{font-size:6.5px;letter-spacing:.12em}
+    .index{font-size:8px}
+    .cover-foot{font-size:8px;padding-bottom:26px}
+    .plate{padding:64px 20px 26px}
+    .plate + .plate{padding-top:26px}
+    .phead{margin-bottom:18px}
+    .ptitle{font-size:30px;margin-bottom:14px}
+    .pcopy{font-size:14px;line-height:1.5;margin-bottom:22px}
+    .spec{grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:20px;padding-top:14px}
+    .spec dt{font-size:7.5px}
+    .spec dd{font-size:9px}
+    #contact{padding:80px 20px 70px}
+    #contact h2{font-size:34px}
+    .rows li{grid-template-columns:96px 1fr;padding:9px 0}
+    .rows .k{font-size:7.5px}
+    .rows .v{font-size:9px}
+    .toolsplate{grid-template-columns:1fr;gap:12px;margin-top:44px}
+    .colophon{font-size:6.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    body{transition:none}
+    figure.plateimg img{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <span class="mark">Varshith Karkera</span>
+  <nav>
+    <a href="#p1">work</a>
+    <a href="#contact">tools</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <span class="pct"><span id="pct">000%</span></span>
+</header>
+
+<div id="sheet" aria-hidden="true">
+  <div class="turn">
+    <img class="l-clean" src="eng_ink.webp" alt="" fetchpriority="high">
+    <img class="l-sparse" src="eng_dots_sparse.webp" alt="">
+    <img class="l-dense" src="eng_dots_dense.webp" alt="">
+  </div>
+  <div class="shadow"></div>
+</div>
+
+<main>
+
+  <section id="cover">
+    <h1 class="mast">Varshith<br>Karkera</h1>
+    <div class="cover-rule"></div>
+    <p class="strip"><span>Bangalore</span><span>websites and small software</span><span class="opt">open to work January 2027</span></p>
+    <div id="slot-cover"></div>
+    <p class="fcap">Frontispiece — The invention of book printing<br>Jan Collaert I after Strada, ca. 1600<br>The Metropolitan Museum of Art, open access (CC0)</p>
+    <ol class="index">
+      <li><b>01</b><span>95.varshith.me</span></li>
+      <li><b>02</b><span>Automated X Bot</span></li>
+      <li><b>03</b><span>cryptofetch</span></li>
+      <li><b>04</b><span>Nammabantwala</span></li>
+      <li><b>05</b><span>Tel Archive</span></li>
+    </ol>
+    <div class="cover-rule-foot"></div>
+    <div class="cover-foot"><span>Five plates — 2026</span><span class="acc">Scroll to turn</span></div>
+  </section>
+
+  <section id="p1" class="plate">
+    <div class="wrap">
+      <div class="phead">
+        <span class="plabel"><i></i>Plate 01 / 05</span>
+        <span class="pstatus"><i></i>Live</span>
+      </div>
+      <h2 class="ptitle">95.varshith.me</h2>
+      <p class="pcopy">A portfolio disguised as a retro operating system. BIOS boot, draggable windows and custom apps, all in the browser.</p>
+      <figure class="plateimg" style="--h:0">
+        <img src="p95.webp" alt="95.varshith.me, a portfolio built as a retro operating system" loading="lazy">
+        <div class="screen"></div>
+        <div class="frame"></div>
+      </figure>
+      <dl class="spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Role</dt><dd>Design and build</dd></div>
+        <div><dt>Stack</dt><dd>React, TypeScript</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
+        <div><dt>Link</dt><dd><a href="https://95.varshith.me" target="_blank" rel="noopener">95.varshith.me</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="p2" class="plate">
+    <div class="wrap">
+      <div class="phead">
+        <span class="plabel"><i></i>Plate 02 / 05</span>
+        <span class="pstatus"><i></i>Live</span>
+      </div>
+      <h2 class="ptitle">Automated X Bot</h2>
+      <p class="pcopy">Autonomous bot that scans feeds and replies with visually similar artwork, credits verified.</p>
+      <figure class="plateimg" style="--h:0">
+        <img src="xbot.webp" alt="Automated X Bot dashboard" loading="lazy">
+        <div class="screen"></div>
+        <div class="frame"></div>
+      </figure>
+      <dl class="spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Role</dt><dd>Design and build</dd></div>
+        <div><dt>Stack</dt><dd>Python, Selenium</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
+        <div><dt>Link</dt><dd><a href="https://x.com/saltineshop" target="_blank" rel="noopener">@saltineshop on X</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="p3" class="plate">
+    <div class="wrap">
+      <div class="phead">
+        <span class="plabel"><i></i>Plate 03 / 05</span>
+        <span class="pstatus"><i></i>Live</span>
+      </div>
+      <h2 class="ptitle">cryptofetch</h2>
+      <p class="pcopy">Serverless app and CLI for pulling historical crypto OHLCV data from Binance, OKX, Bitget, Gate and Coinbase. Live streaming, batch downloads, instant CSV and ZIP exports.</p>
+      <figure class="plateimg" style="--h:0">
+        <img src="cf.webp" alt="cryptofetch app" loading="lazy">
+        <div class="screen"></div>
+        <div class="frame"></div>
+      </figure>
+      <dl class="spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Role</dt><dd>Design and build</dd></div>
+        <div><dt>Stack</dt><dd>Next.js, Node</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
+        <div><dt>Link</dt><dd><a href="https://cryptofetch.varshith.me" target="_blank" rel="noopener">cryptofetch.varshith.me</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="p4" class="plate">
+    <div class="wrap">
+      <div class="phead">
+        <span class="plabel"><i></i>Plate 04 / 05</span>
+        <span class="pstatus"><i></i>Live</span>
+      </div>
+      <h2 class="ptitle">Nammabantwala</h2>
+      <p class="pcopy">Kannada local news and media platform for Bantwal. Categorized articles, live broadcast feeds and a custom admin dashboard.</p>
+      <figure class="plateimg" style="--h:0">
+        <img src="namma.webp" alt="Nammabantwala news site" loading="lazy">
+        <div class="screen"></div>
+        <div class="frame"></div>
+      </figure>
+      <dl class="spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Role</dt><dd>Design and build</dd></div>
+        <div><dt>Stack</dt><dd>Full-stack, Cloudflare Tunnel</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
+        <div><dt>Link</dt><dd><a href="https://nammabantwala.com" target="_blank" rel="noopener">nammabantwala.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="p5" class="plate">
+    <div class="wrap">
+      <div class="phead">
+        <span class="plabel"><i></i>Plate 05 / 05</span>
+        <span class="pstatus"><i></i>Demo</span>
+      </div>
+      <h2 class="ptitle">Tel Archive</h2>
+      <p class="pcopy">Compress, encrypt and split large files for storage on Telegram. The dashboard runs as an interactive demo.</p>
+      <figure class="plateimg" style="--h:0">
+        <img src="tel.webp" alt="Tel Archive dashboard" loading="lazy">
+        <div class="screen"></div>
+        <div class="frame"></div>
+      </figure>
+      <dl class="spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Role</dt><dd>Design and build</dd></div>
+        <div><dt>Stack</dt><dd>Python, Flask</dd></div>
+        <div><dt>Status</dt><dd>Demo</dd></div>
+        <div><dt>Link</dt><dd><a href="https://telarchive.varshith.me" target="_blank" rel="noopener">telarchive.varshith.me</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="label">Back cover</p>
+    <h2>Say something.</h2>
+    <a class="mail" href="mailto:varshithkarkera@pm.me">varshithkarkera@pm.me</a>
+
+    <ul class="rows">
+      <li><span class="k">Mail</span><span class="v"><a href="mailto:varshithkarkera@pm.me">varshithkarkera@pm.me</a></span></li>
+      <li><span class="k">GitHub</span><span class="v"><a href="https://github.com/varshithkarkera" target="_blank" rel="noopener">github.com/varshithkarkera</a></span></li>
+      <li><span class="k">LinkedIn</span><span class="v"><a href="https://linkedin.com/in/varshithkarkera" target="_blank" rel="noopener">linkedin.com/in/varshithkarkera</a></span></li>
+      <li><span class="k">X</span><span class="v"><a href="https://x.com/saltineshop" target="_blank" rel="noopener">x.com/saltineshop</a></span></li>
+      <li><span class="k">Instagram</span><span class="v"><a href="https://instagram.com/varshithkarkera" target="_blank" rel="noopener">instagram.com/varshithkarkera</a></span></li>
+    </ul>
+
+    <div class="toolsblock">
+      <div class="k">Tools</div>
+      <div class="v"><span>React</span><span>TypeScript</span><span>Next.js</span><span>Node</span><span>Python</span><span>Selenium</span><span>Cloudflare</span><span>Vercel</span><span>Linux</span><span>Tailscale</span></div>
+    </div>
+
+    <div class="toolsplate">
+      <img src="tools.webp" alt="Sixty-two engraving tools laid out as a specimen plate" loading="lazy">
+      <div class="cap">Sixty-two engraving tools, Louis D. Nimschke (1832–1904)<br>The Metropolitan Museum of Art, open access (CC0)</div>
+    </div>
+
+    <div class="colophon">
+      Set in Instrument Serif, Inter and Geist Mono. Plates from The Metropolitan Museum of Art, open access.<br>
+      Designed and built by Varshith Karkera, Bangalore, 2026.
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var sheet = document.getElementById('sheet');
+  var turn  = sheet.querySelector('.turn');
+  var shadow= sheet.querySelector('.shadow');
+  var lClean= sheet.querySelector('.l-clean');
+  var lSparse=sheet.querySelector('.l-sparse');
+  var lDense= sheet.querySelector('.l-dense');
+  var slot  = document.getElementById('slot-cover');
+  var pctEl = document.getElementById('pct');
+  var plates= [].slice.call(document.querySelectorAll('.plateimg'));
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var GROUND = {"base": "#FFFFFF", "lift": "#FCFAF4"};
+
+  var vw=0, vh=0, docH=1, scrollY=0, p=0, raf=null;
+  var cover={x:0,y:0,w:372};
+
+  function measure(){
+    vw = innerWidth; vh = innerHeight;
+    docH = Math.max(1, document.documentElement.scrollHeight - vh);
+    var r = slot.getBoundingClientRect();
+    cover.x = r.left + r.width/2;
+    cover.y = r.top + window.scrollY + r.height/2;
+    cover.w = r.width;
+  }
+
+  function clamp01(x){ return x<0?0:x>1?1:x; }
+  function smooth(x){ x=clamp01(x); return x*x*(3-2*x); }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function hex2rgb(h){ h=h.replace('#',''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+  function mixHex(a,b,t){
+    var A=hex2rgb(a), B=hex2rgb(b);
+    return 'rgb('+Math.round(lerp(A[0],B[0],t))+','+Math.round(lerp(A[1],B[1],t))+','+Math.round(lerp(A[2],B[2],t))+')';
+  }
+  // sample a piecewise curve given [p, value] stops
+  function curve(stops, p){
+    if (p<=stops[0][0]) return stops[0][1];
+    for (var i=0;i<stops.length-1;i++){
+      var a=stops[i], b=stops[i+1];
+      if (p<=b[0]){
+        var f=(p-a[0])/Math.max(1e-6,(b[0]-a[0]));
+        return lerp(a[1],b[1],smooth(f));
+      }
+    }
+    return stops[stops.length-1][1];
+  }
+
+  /* ---- the motion spec: samples of one curve, p = 0 / .30 / .60 / 1.00 ---- */
+  var SCALE = [[0,1.00],[0.30,0.86],[0.60,0.72],[1.00,0.64]];
+  var TURN  = [[0,0],[0.30,60],[0.60,200],[1.00,360]];
+  var ALT   = [[0,0],[0.30,0.55],[0.60,0.30],[1.00,0]];
+  var HALF  = [[0,0],[0.30,0.70],[0.60,0.25],[1.00,0]];
+
+  function frame(){
+    raf = null;
+    scrollY = window.scrollY;
+    p = clamp01(scrollY/docH);
+
+    if (p < 0.15){
+      var cr = slot.getBoundingClientRect();
+      cover.x = cr.left + cr.width/2;
+      cover.y = cr.top + scrollY + cr.height/2;
+      cover.w = cr.width;
+    }
+
+    var s  = curve(SCALE,p);
+    var rt = curve(TURN,p);
+    var al = curve(ALT,p);
+    var hf = curve(HALF,p);
+
+    // dock: after the sheet has come down beside plate 01 it shrinks to a 54px mark
+    var DOCK = [[0,1],[0.62,1],[0.74,54/(cover.w*0.64)],[1,54/(cover.w*0.64)]];
+    var size = cover.w * s * curve(DOCK,p);
+
+    // phone: the sheet travels small once it leaves the cover
+    var cap = vw < 760 ? Math.max(84, vw*0.22) : 1e9;
+    if (p > 0.06) size = Math.min(size, cap);
+
+    // position: from the cover slot into the right margin
+    var f = smooth((p-0.02)/0.16);
+    var marginX = vw - (vw<760?12:28) - size/2;
+    var dockY = (vw<760? 0.26:0.40) * vh;
+    var x = lerp(cover.x, marginX, f);
+    var y = lerp(cover.y - scrollY, dockY, f);
+    y -= al * (vw<760? 34 : 72);
+
+    var hgt = size * 839/1100;
+    sheet.style.width = size.toFixed(1)+'px';
+    sheet.style.transform = 'translate3d('+(x-size/2).toFixed(1)+'px,'+(y-hgt/2).toFixed(1)+'px,0)';
+    turn.style.transform = 'rotateY('+rt.toFixed(1)+'deg)';
+
+    // halftone: three densities cross-faded by progress; clean at rest
+    lClean.style.opacity  = (1-hf).toFixed(3);
+    lDense.style.opacity  = (hf*hf).toFixed(3);
+    lSparse.style.opacity = (2*hf*(1-hf)).toFixed(3);
+
+    // shadow: ellipse scaled and faded by altitude
+    shadow.style.opacity = (0.85*(1-al*0.62)).toFixed(3);
+    shadow.style.transform = 'translate(-50%,10%) scale('+(1+al*0.55).toFixed(3)+','+(1+al*0.25).toFixed(3)+')';
+
+    // ground tone: the world changes under the object, the object keeps its state
+    var tone = curve([[0,0],[0.30,1],[0.60,1],[1,0]], p);
+    document.documentElement.style.setProperty('--ground', mixHex(GROUND.base, GROUND.lift, tone*0.9));
+
+    // percentage readout
+    var n = Math.round(p*100);
+    pctEl.textContent = (n<10?'00':n<100?'0':'')+n+'%';
+
+    // plates: halftone only while a plate is arriving; clean at rest
+    for (var i=0;i<plates.length;i++){
+      var el = plates[i], r = el.getBoundingClientRect();
+      var arrive = clamp01((vh*0.96 - r.top) / (vh*0.55));
+      el.style.setProperty('--h', (1-arrive).toFixed(3));
+    }
+  }
+
+  function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
+
+  addEventListener('scroll', kick, {passive:true});
+  addEventListener('resize', function(){ measure(); kick(); });
+  addEventListener('load', function(){ measure(); kick(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); kick(); });
+
+  measure(); frame();
+  if (reduce) { /* still drive on scroll, just without the idle tick */ }
+  setInterval(function(){ if (!reduce) kick(); }, 220);
+})();
+</script>
+</body>
+</html>
