@@ -480,7 +480,10 @@
 
     // phone: the sheet travels small once it leaves the cover
     var cap = vw < 760 ? Math.max(84, vw*0.22) : 1e9;
-    if (p > 0.06) size = Math.min(size, cap);
+    if (cap < 1e8){
+      var cm = smooth((p-0.02)/0.12);
+      size = size*(1-cm) + Math.min(size, cap)*cm;
+    }
 
     // position: from the cover slot into the right margin
     var f = smooth((p-0.02)/0.16);
