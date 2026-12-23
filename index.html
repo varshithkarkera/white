@@ -231,9 +231,9 @@
 
 <div id="sheet" aria-hidden="true">
   <div class="turn">
-    <img class="l-clean" src="eng_ink.webp" alt="" fetchpriority="high">
-    <img class="l-sparse" src="eng_dots_sparse.webp" alt="">
-    <img class="l-dense" src="eng_dots_dense.webp" alt="">
+    <img class="l-clean" src="eng_ink.webp" width="900" height="687" alt="" fetchpriority="high">
+    <img class="l-sparse" src="eng_dots_sparse.webp" width="760" height="580" alt="">
+    <img class="l-dense" src="eng_dots_dense.webp" width="760" height="580" alt="">
   </div>
   <div class="shadow"></div>
 </div>
@@ -266,7 +266,7 @@
       <h2 class="ptitle">95.varshith.me</h2>
       <p class="pcopy">A portfolio disguised as a retro operating system. BIOS boot, draggable windows and custom apps, all in the browser.</p>
       <figure class="plateimg" style="--h:0">
-        <img src="p95.webp" alt="95.varshith.me, a portfolio built as a retro operating system" loading="lazy">
+        <img src="p95.webp" width="1400" height="833" alt="95.varshith.me, a portfolio built as a retro operating system" loading="lazy">
         <div class="screen"></div>
         <div class="frame"></div>
       </figure>
@@ -289,7 +289,7 @@
       <h2 class="ptitle">Automated X Bot</h2>
       <p class="pcopy">Autonomous bot that scans feeds and replies with visually similar artwork, credits verified.</p>
       <figure class="plateimg" style="--h:0">
-        <img src="xbot.webp" alt="Automated X Bot dashboard" loading="lazy">
+        <img src="xbot.webp" width="595" height="492" alt="Automated X Bot dashboard" loading="lazy">
         <div class="screen"></div>
         <div class="frame"></div>
       </figure>
@@ -312,7 +312,7 @@
       <h2 class="ptitle">cryptofetch</h2>
       <p class="pcopy">Serverless app and CLI for pulling historical crypto OHLCV data from Binance, OKX, Bitget, Gate and Coinbase. Live streaming, batch downloads, instant CSV and ZIP exports.</p>
       <figure class="plateimg" style="--h:0">
-        <img src="cf.webp" alt="cryptofetch app" loading="lazy">
+        <img src="cf.webp" width="896" height="675" alt="cryptofetch app" loading="lazy">
         <div class="screen"></div>
         <div class="frame"></div>
       </figure>
@@ -335,7 +335,7 @@
       <h2 class="ptitle">Nammabantwala</h2>
       <p class="pcopy">Kannada local news and media platform for Bantwal. Categorized articles, live broadcast feeds and a custom admin dashboard.</p>
       <figure class="plateimg" style="--h:0">
-        <img src="namma.webp" alt="Nammabantwala news site" loading="lazy">
+        <img src="namma.webp" width="1400" height="962" alt="Nammabantwala news site" loading="lazy">
         <div class="screen"></div>
         <div class="frame"></div>
       </figure>
@@ -358,7 +358,7 @@
       <h2 class="ptitle">Tel Archive</h2>
       <p class="pcopy">Compress, encrypt and split large files for storage on Telegram. The dashboard runs as an interactive demo.</p>
       <figure class="plateimg" style="--h:0">
-        <img src="tel.webp" alt="Tel Archive dashboard" loading="lazy">
+        <img src="tel.webp" width="680" height="530" alt="Tel Archive dashboard" loading="lazy">
         <div class="screen"></div>
         <div class="frame"></div>
       </figure>
@@ -391,7 +391,7 @@
     </div>
 
     <div class="toolsplate">
-      <img src="tools.webp" alt="Sixty-two engraving tools laid out as a specimen plate" loading="lazy">
+      <img src="tools.webp" width="1000" height="680" alt="Sixty-two engraving tools laid out as a specimen plate" loading="lazy">
       <div class="cap">Sixty-two engraving tools, Louis D. Nimschke (1832–1904)<br>The Metropolitan Museum of Art, open access (CC0)</div>
     </div>
 
@@ -460,6 +460,8 @@
   function frame(){
     raf = null;
     scrollY = window.scrollY;
+    vh = innerHeight;
+    docH = Math.max(1, document.documentElement.scrollHeight - vh);
     p = clamp01(scrollY/docH);
 
     if (p < 0.15){
